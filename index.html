@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ward Admission System - Malangit Hospital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+  <div class="login-card-wrapper">
+
+    <!-- LEFT IMAGE / ILLUSTRATION -->
+    <div class="login-image">
+      <img src="doctor-illustration.jpeg" alt="Doctor Illustration">
+    </div>
+
+    <!-- RIGHT LOGIN FORM -->
+    <div class="login-card">
+      <h2>Welcome to Malangit Hospital</h2>
+      <p>Please enter your details to continue</p>
+      <label>Username</label>
+      <input id="username" placeholder="Enter username">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Enter password">
+      <button onclick="login()">Log In</button>
+      <p id="loginError"></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAIN SYSTEM -->
+<div id="mainSystem" style="display:none;">
+  <div class="sidebar">
+    <h2><i class="fa-solid fa-hospital"></i> Malangit Hospital</h2>
+    <p class="hospital-address">Urgello Health Ave, Cebu City, Philippines</p>
+    <ul
+      <li><i class="fa-solid fa-bed"></i> Admissions</li>
+      <li><i class="fa-solid fa-user-doctor"></i> Doctors</li>
+      <li><i class="fa-solid fa-file-medical"></i> Records</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="container">
+
+      <!-- Dashboard Header Banner -->
+      <div class="dashboard-header">
+        <h1><i class="fa-solid fa-hospital"></i> Ward Admission Dashboard</h1>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <i class="fa-solid fa-bed"></i>
+          <h3 id="totalPatients">0</h3>
+          <p>Total Patients</p>
+        </div>
+      </div>
+
+      <label>MRN</label>
+      <input id="mrn" readonly>
+
+      <div class="form-grid">
+        <div>
+          <label>Last Name</label>
+          <input id="lastName">
+        </div>
+        <div>
+          <label>Age</label>
+          <input id="age" type="number">
+        </div>
+        <div>
+          <label>Gender</label>
+          <select id="gender">
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+        <div>
+          <label>Diagnosis</label>
+          <input id="diagnosis">
+        </div>
+        <div>
+          <label>Admission Date</label>
+          <input id="admissionDate" type="date">
+        </div>
+        <div>
+          <label>Attending Physician</label>
+          <input id="physician">
+        </div>
+        <div>
+          <label>PhilHealth</label>
+          <select id="philhealth">
+            <option>With PhilHealth</option>
+            <option>Without PhilHealth</option>
+          </select>
+        </div>
+        <div>
+          <label>Address</label>
+          <input id="address" placeholder="Patient Address">
+        </div>
+      </div>
+
+      <button onclick="addPatient()"><i class="fa-solid fa-user-plus"></i> Add Patient</button>
+      <button onclick="exportToExcel()"><i class="fa-solid fa-file-excel"></i> Export to Excel</button>
+
+      <table id="patientTable">
+        <thead>
+          <tr>
+            <th>MRN</th>
+            <th>Last Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Diagnosis</th>
+            <th>Admission Date</th>
+            <th>Physician</th>
+            <th>PhilHealth</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
